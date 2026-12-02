@@ -1126,7 +1126,9 @@ class TMSGrid(Grid):
         # tileRow increases towards the bottom = y = vertical index
         # see https://docs.opengeospatial.org/is/17-083r2/17-083r2.html#9
         if r is not None and c is not None:
-            return morecantile.Tile(x=c, y=r, z=self.z)
+            # Python ints, so str(tile) has no numpy wrappers (numpy >= 2
+            # would give e.g. "Tile(x=np.int64(5), ...)")
+            return morecantile.Tile(x=int(c), y=int(r), z=int(self.z))
         else:
             return None
 

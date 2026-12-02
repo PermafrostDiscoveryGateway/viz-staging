@@ -279,10 +279,7 @@ class TilePathManager:
         """
         if not isinstance(tile_str, str):
             raise TypeError("Tile must be a string")
-        # Matches x=, y=, or z= 
-        # Optionally matches a numpy wrapper like np.int64(
-        # Captures the digits that follow
-        regex = re.compile(r"(?:[xyz])=(?:np\.[a-zA-Z0-9_]+\()?(\d+)")
+        regex = re.compile(r"(?<=x=)\d+|(?<=y=)\d+|(?<=z=)\d+")
         matches = [int(i) for i in regex.findall(tile_str)]
 
         if len(matches) != 3:
@@ -494,7 +491,7 @@ class TilePathManager:
 
         for x in child_x:
             for y in child_y:
-                tile = morecantile.Tile(x, y, child_z)
+                tile = morecantile.Tile(int(x), int(y), int(child_z))
                 tiles.append(tile)
 
         return tiles
@@ -527,7 +524,7 @@ class TilePathManager:
         parent_x = tile.x // 2
         parent_y = tile.y // 2
 
-        parent_tile = morecantile.Tile(parent_x, parent_y, parent_z)
+        parent_tile = morecantile.Tile(int(parent_x), int(parent_y), int(parent_z))
 
         return parent_tile
 
@@ -665,7 +662,7 @@ class TilePathManager:
         Helper method that takes x, y, and z indices and returns a
         morecantile.Tile object.
         """
-        return morecantile.Tile(x, y, z)
+        return morecantile.Tile(int(x), int(y), int(z))
 
     def get_bounding_box(self, tile=None, as_dict=True):
         """
